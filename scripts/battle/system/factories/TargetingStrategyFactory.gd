@@ -6,7 +6,7 @@ var current_player: Player
 var targeting_strategy_registry: Dictionary[StringName,Callable] = {}
 
 func _init(r_battle_controller:BattleController):
-	current_player = r_battle_controller.context.get_current_actor()
+	#current_player = r_battle_controller.context.get_current_actor()
 	r_battle_controller.turn_controller.player_changed.connect(_on_player_changed)
 	register_targeting_strategis()
 	

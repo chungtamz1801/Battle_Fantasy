@@ -10,12 +10,13 @@ var MAG: int
 var RES: int
 var SPD: int
 var MP: int
+var Current_MP: int
 var MRG: int
 var CRIT: int
 var Actions: Array[ActionData]
 var Skills: Array[SkillData]
 var Passives: Array[StringName]
 
-var Max_AP: int
-var AP_Left: int
+var AP: int
+var Current_AP: int
 var Move_Budget: int

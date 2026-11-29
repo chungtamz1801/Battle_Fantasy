@@ -22,13 +22,13 @@ func _process(_delta: float) -> void:
 func set_up_teams():
 	var team_node: Node = Node.new()
 	var index := 1 
-	for player in GameManager.main_team.players:
+	for player in GameManager.main_team._players:
 		player.position = Vector2(500,index*300)
 		team_node.add_child(player)
 		index+=1
 	teams_node.add_child(team_node)
 	for team in GameManager.other_teams:
 		team_node = Node.new()
-		for player in team.players:
+		for player in team._players:
 			team_node.add_child(player)
 		teams_node.add_child(team_node)
