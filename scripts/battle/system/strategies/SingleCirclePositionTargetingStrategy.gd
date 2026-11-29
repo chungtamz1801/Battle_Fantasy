@@ -12,11 +12,12 @@ func _init(p_radius:float, p_center:Vector2):
 	radius = p_radius
 	center = p_center
 	
-func create_action_request(actor: Player):
+func create_action_request(actor: Player, r_action_data: ActionData):
 	if is_valid and actor.global_position.distance_squared_to(targeting_area.global_position) <= radius*radius:
-		action_request = PositionActionRequest.new(targeting_area.global_position,actor)
-		print(action_request)
-		targeting_done.emit(action_request)
+		action_request = PositionActionRequest.new(targeting_area.global_position,actor,r_action_data)
+		return action_request
+		
+	return null
 	
 func update(mouse_position: Vector2):
 	targeting_area.position = mouse_position

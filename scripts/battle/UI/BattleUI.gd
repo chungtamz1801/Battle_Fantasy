@@ -1,0 +1,6 @@
+extends Control
+class_name BattleUI
+
+@onready var command_list: CommandList = %CommandList
+@onready var targeting_preview: TargetingPreview = %TargetingPreview
+@onready var end_turn_button: EndTurnButton = %EndTurnButton

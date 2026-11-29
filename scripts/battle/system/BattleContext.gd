@@ -9,9 +9,8 @@ var players: Array[Player] = []
 var command_factory: CommandFactory
 var turn_controller: TurnController
 
-func _init(turn_controller:TurnController, command_factory: CommandFactory):
+func _init(turn_controller:TurnController):
 	self.turn_controller = turn_controller
-	self.command_factory = command_factory
 	
 func get_all_player() -> Array[Player]:
 	return players

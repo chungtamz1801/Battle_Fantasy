@@ -2,6 +2,8 @@ extends RefCounted
 
 class_name ActionStateMachine
 
+signal targeting_done(action_request: ActionRequest)
+
 var context: BattleContext
 var current_state: ActionState
 var targeting_strategy_factory: TargetingStrategyFactory
@@ -22,10 +24,14 @@ func change_state(state: ActionState):
 		current_state.exit(context)
 
 	current_state = state
+	current_state.set_fsm(self)
 	current_state.enter(context)
 
 func update(delta):
 	if current_state == null:
 		return
 	current_state.update(context, delta)
+	
+func reset_state():
+	current_state = SelectingActionState.new()
  

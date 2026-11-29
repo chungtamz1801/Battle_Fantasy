@@ -1,5 +1,4 @@
 extends Node2D
-
 class_name TargetingPreview
 
 var targeting_strategy: TargetingStrategy

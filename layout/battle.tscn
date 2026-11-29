@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://b6wtsx81fvt35" path="res://scripts/battle/system/controller/BattleController.gd" id="3_dya23"]
 [ext_resource type="Script" uid="uid://i4ajif2uc5qu" path="res://scripts/battle/UI/TargetingPreview.gd" id="4_1baib"]
 [ext_resource type="Script" uid="uid://c6c44nattltxn" path="res://scripts/battle/UI/CommandList.gd" id="5_1xq61"]
+[ext_resource type="Script" uid="uid://brciucdkdcu1h" path="res://scripts/battle/UI/BattleUI.gd" id="5_diio1"]
 [ext_resource type="Script" uid="uid://qinn0jrm1uq4" path="res://scripts/battle/UI/SkillCommandButton.gd" id="6_hpis0"]
 [ext_resource type="Script" uid="uid://b170owd3d5v7u" path="res://scripts/battle/UI/TurnIndicatorPanel.gd" id="7_g13xl"]
+[ext_resource type="Script" uid="uid://qi1wkfw6jgo5" path="res://scripts/battle/UI/EndTurnButton.gd" id="7_shgao"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x3mi5"]
 
@@ -47,6 +49,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_diio1")
 
 [node name="CommandPanel" type="PanelContainer" parent="BattleUI/BattleUI" unique_id=976571894]
 layout_mode = 1
@@ -131,10 +134,12 @@ custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 text = "Item"
 
-[node name="End Turn" type="Button" parent="BattleUI/BattleUI/CommandPanel/HBoxContainer/CommandPanel" unique_id=700452397]
+[node name="EndTurnButton" type="Button" parent="BattleUI/BattleUI/CommandPanel/HBoxContainer/CommandPanel" unique_id=700452397]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 text = "End Turn"
+script = ExtResource("7_shgao")
 
 [node name="CommandList" type="HFlowContainer" parent="BattleUI/BattleUI/CommandPanel/HBoxContainer" unique_id=2115181011]
 unique_name_in_owner = true

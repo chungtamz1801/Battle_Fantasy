@@ -26,4 +26,6 @@ func update(context: BattleContext, delta):
 func handle_input(event: InputEvent, context: BattleContext) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			targeting_strategy.create_action_request(context.get_current_actor())
+			var action_request = targeting_strategy.create_action_request(context.get_current_actor(),action_data)
+			if action_request != null:
+				_fsm.targeting_done.emit(action_request)

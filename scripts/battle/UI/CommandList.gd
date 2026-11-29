@@ -1,4 +1,5 @@
 extends HFlowContainer
+class_name CommandList
 
 signal action_selected(action_data: ActionData)
 	

@@ -2,8 +2,6 @@ extends RefCounted
 
 class_name TargetingStrategy
 
-signal targeting_done(action_request: ActionRequest)
-
 var target_result_mode: int
 var target_category: int
 var targeting_area: Area2D
@@ -16,7 +14,7 @@ func update(mouse_position: Vector2):
 func draw_area(canvas: Node2D):
 	pass
 
-func create_action_request(actor: Player):
+func create_action_request(actor: Player, r_action_data: ActionData):
 	pass
 	
 func is_redraw_required()->bool:

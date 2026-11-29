@@ -13,9 +13,9 @@ func setup_commands():
 func register_command(id:String, command:Script):
 	command_registry.set(id,func(request:ActionRequest): return command.new(request))
 	
-func create_command(id: String, request: ActionRequest) -> BattleCommand:
-	if(not command_registry.has(id)):
+func create_command(request: ActionRequest) -> BattleCommand:
+	if(not command_registry.has(request.action_data.id)):
 		push_error("ID isn't found in action registry")
 		return
-	var creator = command_registry.get(id)
+	var creator = command_registry.get(request.action_data.id)
 	return creator.call(request)
