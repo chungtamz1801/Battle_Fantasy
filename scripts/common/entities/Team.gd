@@ -16,3 +16,6 @@ func _init(p_team_type: TeamType):
 func add_player(player: Player):
 	_players.append(player)
 	player.team = self
+	
+func get_player_by_id(id:int):
+	return _players[id]

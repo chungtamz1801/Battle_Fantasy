@@ -4,6 +4,7 @@ class_name Player
 var player_name: String
 var avatar: Avatar
 var team: Team
+var appearance: Sprite2D
 
 func _init(p_player_name: String,avatar_id: String):
 	player_name = p_player_name
@@ -11,7 +12,8 @@ func _init(p_player_name: String,avatar_id: String):
 	avatar.Current_HP = avatar.HP
 	avatar.Current_AP = avatar.AP
 	avatar.Current_MP = avatar.MP
-	self.add_child(load_sprite_by_id(p_player_name,avatar_id))
+	appearance = load_sprite_by_id(p_player_name,avatar_id)
+	self.add_child(appearance)
 
 static func load_sprite_by_id(player_name:String,avatar_id: String) -> Sprite2D:
 	var sprite = Sprite2D.new()

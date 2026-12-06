@@ -27,7 +27,9 @@ func _on_pressed_test():
 			GameManager.main_team.add_player(Player.new(Config.PLAYER_NAME[i],avatar_id))
 		i+=1
 	set_up_enemy_team_test()
-	get_tree().change_scene_to_file("res://layout/battle.tscn")
+	#test
+	#get_tree().change_scene_to_file("res://layout/battle.tscn")
+	get_tree().change_scene_to_file("res://layout/setup_battlefield.tscn")
 	
 #test
 func set_up_enemy_team_test():
