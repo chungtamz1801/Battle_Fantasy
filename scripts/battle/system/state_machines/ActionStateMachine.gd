@@ -2,11 +2,11 @@ extends RefCounted
 
 class_name ActionStateMachine
 
-signal targeting_done(action_request: ActionRequest)
+signal targeting_done()
 
 var context: BattleContext
 var current_state: ActionState
-var targeting_strategy_factory: TargetingStrategyFactory
+var ai_system: AISystem
 
 #var state_registry: Dictionary = {
 	#ActionState.ActionStateID.SELECTING_ACTION: SelectingActionState,
@@ -15,9 +15,10 @@ var targeting_strategy_factory: TargetingStrategyFactory
 	#ActionState.ActionStateID.RESOLVING_EFFECTS: ResolvingEffectsState,
 #}
 
-func _init(initial_state: ActionState,context: BattleContext):
+func _init(initial_state: ActionState,context: BattleContext,r_ai_system: AISystem):
 	self.current_state = initial_state
 	self.context = context
+	ai_system = r_ai_system
 
 func change_state(state: ActionState):
 	if current_state != null:
@@ -32,6 +33,6 @@ func update(delta):
 		return
 	current_state.update(context, delta)
 	
-func reset_state():
-	current_state = SelectingActionState.new()
+#func reset_state():
+	#current_state = SelectingActionState.new()
  

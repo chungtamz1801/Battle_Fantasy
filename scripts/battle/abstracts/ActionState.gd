@@ -13,7 +13,7 @@ var id:ActionStateID:
 	get: return _id
 
 var _id: ActionStateID
-var _fsm: ActionStateMachine
+var _action_fsm: ActionStateMachine
 
 func enter(context: BattleContext):
 	pass
@@ -28,4 +28,4 @@ func handle_input(event: InputEvent, context: BattleContext):
 	pass
 	
 func set_fsm(r_fsm:ActionStateMachine):
-	_fsm = r_fsm
+	_action_fsm = r_fsm

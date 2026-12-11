@@ -14,7 +14,6 @@ enum ActionType{
 @export var display_name: String
 @export var ap_cost: int
 @export_multiline var description: String
-@export var action_area: ActionArea
 @export var action_type: ActionType
 
 @export_group("Animation")

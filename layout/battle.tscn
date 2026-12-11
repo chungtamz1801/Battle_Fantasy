@@ -17,14 +17,6 @@
 [node name="Battle" type="Node2D" unique_id=15545188]
 script = ExtResource("1_x3mi5")
 
-[node name="MainCamera" type="Camera2D" parent="." unique_id=124367929]
-position = Vector2(960, 480)
-limit_left = 0
-limit_top = 0
-limit_right = 3000
-limit_bottom = 2000
-script = ExtResource("2_cpqm4")
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2120697544]
 offset_right = 2400.0
 offset_bottom = 2400.0
@@ -41,8 +33,15 @@ script = ExtResource("3_dya23")
 unique_name_in_owner = true
 script = ExtResource("4_1baib")
 
+[node name="MainCamera" type="Camera2D" parent="." unique_id=124367929]
+position = Vector2(960, 480)
+limit_left = 0
+limit_top = 0
+limit_right = 3000
+limit_bottom = 2000
+script = ExtResource("2_cpqm4")
+
 [node name="BattleCanvas" type="CanvasLayer" parent="." unique_id=254548186]
-follow_viewport_enabled = true
 
 [node name="BattleUI" type="Control" parent="BattleCanvas" unique_id=1976763384]
 unique_name_in_owner = true

@@ -2,18 +2,18 @@ extends TurnState
 
 class_name RoundStartState
 
-func _init(r_turn_controller: TurnController):
-	super(r_turn_controller)
+func _init(r_turn_fsm: TurnStateMachine):
+	super(r_turn_fsm)
 	self._id = TurnStateID.ROUND_START
 
 func enter():
-	if turn_controller.is_require_updating_turn_order:
-		update_turn_order()
+	set_up_round()
+	if turn_fsm.turn_controller.is_require_updating_turn_order:
+		turn_fsm.turn_controller.update_turn_order()
+	turn_fsm.change_state(TurnStateID.TURN_START)
 	
 func exit():
 	pass
 	
-func update_turn_order():
-	turn_controller.turn_order.sort_by_speed()
-	turn_controller.is_require_updating_turn_order = false
-	turn_controller.turn_order_updated.emit(turn_controller.turn_order.players)
+func set_up_round():
+	CombatEngine.set_up_round_start(turn_fsm.context)

@@ -1,4 +1,4 @@
-class_name TargetCategory
+class_name TargetMode
 
 enum{
 	POSITION,

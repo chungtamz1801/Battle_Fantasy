@@ -20,9 +20,7 @@ static func create_avatar(avatar_id: String) -> Avatar:
 	avatar.Actions = create_action_data(avatar_data.Normal_Attack) 
 	avatar.Skills = create_skill_data(avatar_data.Skills) 
 	avatar.Passives = avatar_data.Passives
-	
 	avatar.AP = 3
-	avatar.Move_Budget = avatar.SPD * 10	
 	
 	return avatar
 	

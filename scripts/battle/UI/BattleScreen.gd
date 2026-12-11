@@ -2,7 +2,6 @@ extends Node2D
 
 var previous_time: int = 0
 
-@onready var battle_controller:BattleController = $"BattleController"
 @onready var teams_node: Node = $"Teams"
 
 func _ready() -> void:

@@ -35,7 +35,7 @@ dragger_visibility = 1
 [node name="Label" type="Label" parent="VSplitContainer" unique_id=2101598686]
 layout_mode = 2
 theme_override_font_sizes/font_size = 200
-text = "The Last Fantasy"
+text = "Battle Fantasy"
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="VSplitContainer" unique_id=364875190]

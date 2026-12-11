@@ -1,33 +1,20 @@
-extends RefCounted
-
 class_name CombatEngine
 
-signal command_added()
-signal all_commands_executed()
+static var damage_calculator: DamageCalculator = DamageCalculator.new()
+#static var resource_cost_csalculator: ResourceCostCalculator = ResourceCostCalculator.new()
 
-var context: BattleContext
-var commands: Array[BattleCommand] = []
-var damage_calculator: DamageCalculator
-var resource_cost_calculator: ResourceCostCalculator
-var command_factory: CommandFactory
-
-func _init(context: BattleContext):
-	self.context = context
-	command_factory = CommandFactory.new()
-	_init_calculators()
-
-#scaling_warning
-func _init_calculators():
-	damage_calculator = DamageCalculator.new()
-	resource_cost_calculator = ResourceCostCalculator.new()
-
-func execute_commands():
-	print(commands.size())
-	for i in range(commands.size() - 1, -1, -1):
-		commands[i].execute(context, self)
-		commands.remove_at(i)
-	all_commands_executed.emit()
-
-func on_get_action_request(action_request: ActionRequest):
-	commands.append(command_factory.create_command(action_request))
-	command_added.emit()
+static func calculate_move_budget_cost(actor:Player, desired_position: Vector2):
+	return actor.position.distance_to(desired_position)
+	
+static func set_up_round_start(context: BattleContext):
+	for player in context.get_all_player():
+		player.avatar.Move_Budget = calculate_move_budget(player)
+		
+static func calculate_move_budget(player: Player):
+	return player.avatar.SPD * 10
+	
+static func calculate_health_after_taking_pdamage(value: float, actor: Player, target: Player):
+	var result = target.avatar.Current_HP - damage_calculator.calculate_physical_damage(value,actor,target)
+	if result < 0:
+		result = 0
+	return result

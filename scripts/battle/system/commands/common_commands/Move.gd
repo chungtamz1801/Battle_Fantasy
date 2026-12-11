@@ -2,10 +2,12 @@ extends BattleCommand
 
 class_name Move
 
-var process_request: PositionActionRequest
+func create_target_strategy():
+	targeting_strategy = SingleCircleTargetingStrategy.new(actor.avatar.Move_Budget,actor.global_position, TargetMode.POSITION)
 
-func _init(p_request: ActionRequest):
-	process_request = p_request as PositionActionRequest
-
-func execute_action(context:BattleContext,engine:CombatEngine):
-	process_request.actor.global_position = process_request.target
+func execute_action(context:BattleContext):
+	var target := targeting_strategy.convert_target_into_position()
+	actor.avatar.Move_Budget -= CombatEngine.calculate_move_budget_cost(actor,target) as int
+	if actor.avatar.Move_Budget < 0:
+		actor.avatar.Move_Budget = 0
+	actor.global_position = target

@@ -25,8 +25,6 @@ func hide_preview() -> void:
 	#global_position = position
 	#rotation = direction.angle()
 
-
-
 func _draw() -> void:
 	if targeting_strategy == null:
 		return

@@ -5,6 +5,7 @@ var player_name: String
 var avatar: Avatar
 var team: Team
 var appearance: Sprite2D
+#var hit_box: CollisionShape2D
 
 func _init(p_player_name: String,avatar_id: String):
 	player_name = p_player_name
@@ -12,8 +13,21 @@ func _init(p_player_name: String,avatar_id: String):
 	avatar.Current_HP = avatar.HP
 	avatar.Current_AP = avatar.AP
 	avatar.Current_MP = avatar.MP
+	set_up_collision()
 	appearance = load_sprite_by_id(p_player_name,avatar_id)
-	self.add_child(appearance)
+	add_child(appearance)
+	
+func set_current_HP(hp: int):
+	avatar.HP = hp
+	if avatar.HP <= 0:
+		queue_free()
+
+func set_up_collision():
+	var hit_box = CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 35.0
+	hit_box.shape = circle
+	add_child(hit_box)
 
 static func load_sprite_by_id(player_name:String,avatar_id: String) -> Sprite2D:
 	var sprite = Sprite2D.new()

@@ -2,9 +2,12 @@ extends RefCounted
 
 class_name TurnStateMachine
 
+signal new_turn_statred()
+
 const initial_state_id = TurnState.TurnStateID.ROUND_START
 var current_state: TurnState
 var turn_controller: TurnController
+var context: BattleContext
 
 var state_registry: Dictionary = {
 	TurnState.TurnStateID.ROUND_START: RoundStartState,
@@ -15,8 +18,10 @@ var state_registry: Dictionary = {
 	TurnState.TurnStateID.COUNTER_TURN: CounterTurnState
 }
 
-func _init(r_turn_controller: TurnController):
-	self.current_state = state_registry[initial_state_id].new(r_turn_controller)
+func _init(r_turn_controller: TurnController,r_context: BattleContext):
+	turn_controller = r_turn_controller
+	context = r_context
+	self.current_state = state_registry[initial_state_id].new(self)
 	current_state.enter()
 	
 
@@ -29,5 +34,6 @@ func change_state(state_id:TurnState.TurnStateID):
 		current_state.exit()
 
 	var state_script: Script = state_registry[state_id]
-	current_state = state_script.new()
+	current_state = state_script.new(self)
 	current_state.enter()
+	
