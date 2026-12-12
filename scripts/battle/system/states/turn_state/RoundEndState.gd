@@ -7,6 +7,7 @@ func _init(r_turn_fsm: TurnStateMachine):
 	self._id = TurnStateID.ROUND_END
 
 func enter():
+	turn_fsm.round_ended.emit()
 	turn_fsm.change_state(TurnStateID.ROUND_START)
 	
 func exit():

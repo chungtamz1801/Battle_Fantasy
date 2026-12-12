@@ -1,0 +1,7 @@
+class_name Savagery extends BattleCommand
+
+func create_target_strategy():
+	targeting_strategy = SingleCircleTargetingStrategy.new(100,actor.position,TargetMode.ENEMY)
+	
+func execute_action(context: BattleContext):
+	pass

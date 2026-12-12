@@ -18,14 +18,16 @@ func _init(p_player_name: String,avatar_id: String):
 	add_child(appearance)
 	
 func set_current_HP(hp: int):
-	avatar.HP = hp
-	if avatar.HP <= 0:
+	avatar.Current_HP = hp
+	if avatar.Current_HP <= 0:
 		queue_free()
 
 func set_up_collision():
 	var hit_box = CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 35.0
+	collision_layer = 1
+	collision_mask = 0
 	hit_box.shape = circle
 	add_child(hit_box)
 

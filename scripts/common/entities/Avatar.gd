@@ -20,3 +20,9 @@ var Passives: Array[StringName]
 var AP: int
 var Current_AP: int
 var Move_Budget: int
+
+func get_action_by_id(id: StringName) -> ActionData:
+	for action in Actions:
+		if action.id == id:
+			return action
+	return null 

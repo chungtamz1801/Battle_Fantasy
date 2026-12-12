@@ -1,8 +1,7 @@
-extends RefCounted
-
+@abstract
 class_name TargetingStrategy
 
-var target_mode: int
+var target_mode: int #may be will be deleted
 var is_valid: bool = true
 var target_result: Variant
 var targeting_temp_area: Area2D
@@ -15,19 +14,19 @@ func _init(p_target_mode: int):
 	target_mode = p_target_mode
 
 func update(mouse_position: Vector2):
-	pass
+	targeting_temp_area.position = mouse_position
 
-func draw_area(canvas: Node2D):
-	pass
+@abstract
+func draw_area(canvas: Node2D)
 	
 func is_redraw_required()->bool:
 	return false
+
+@abstract
+func _set_target_result()
 	
-func _set_target_result():
-	pass
-	
-func _is_valid():
-	return true
+@abstract
+func _is_valid()
 
 func get_target() -> Variant:
 	return self.target_result
@@ -41,17 +40,18 @@ func _on_area_entered(object: Node2D) -> void:
 				flag = TargetMode.ALLY
 			elif object.team.team_type == Team.TeamType.ENEMY:
 				flag = TargetMode.ENEMY
-	is_valid = target_mode == flag
+	is_valid = (target_mode == flag || target_mode == TargetMode.NONE)
 	if is_valid:
 		targeting_object = object
 
 func _on_area_exited(body: Node2D) -> void:
-	is_valid = target_mode == TargetMode.POSITION
+	is_valid = (target_mode == TargetMode.POSITION || target_mode == TargetMode.NONE)
+	targeting_object = null
 	
 func _init_targeting_area():
 	targeting_temp_area = Area2D.new()
-	targeting_temp_area.collision_layer = 0
-	targeting_temp_area.collision_mask = 2
+	targeting_temp_area.collision_layer = 10
+	targeting_temp_area.collision_mask = 1
 	targeting_temp_area.monitoring = true
 	targeting_temp_area.monitorable = false
 	
@@ -77,6 +77,9 @@ func submit() -> bool:
 		return false
 	_set_target_result()
 	return true
+
+func ai_submit(p_target: Variant):
+	target_result = p_target
 
 #ko kế thừa
 func on_exit():

@@ -7,8 +7,20 @@ func _init():
 	setup_commands()
 	
 func setup_commands():
-	register_command(&"melee_attack",MeleeAttack)
+	register_command(&"melee_attack", MeleeAttack)
+	register_command(&"range_attack", RangeAttack)
+	register_command(&"magic_attack", MagicAttack)
 	register_command(&"move",Move)
+	register_command(&"astral_infusion", AstralInfusion)
+	register_command(&"decisive_strike", DecisiveStrike)
+	register_command(&"defend", Defend)
+	register_command(&"rangers_focus", RangersFocus)
+	register_command(&"realm_warp", RealmWarp)
+	register_command(&"rune_prison", RunePrison)
+	register_command(&"savagery", Savagery)
+	register_command(&"volley", Volley)
+	register_command(&"defend", Defend)
+	register_command(&"wish", Wish)
 	
 func register_command(id:String, command: Script):
 	command_registry.set(id, func(actor: Player, cost: Cost): return command.new(actor,cost))

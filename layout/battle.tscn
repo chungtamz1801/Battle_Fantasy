@@ -37,8 +37,8 @@ script = ExtResource("4_1baib")
 position = Vector2(960, 480)
 limit_left = 0
 limit_top = 0
-limit_right = 3000
-limit_bottom = 2000
+limit_right = 2400
+limit_bottom = 2400
 script = ExtResource("2_cpqm4")
 
 [node name="BattleCanvas" type="CanvasLayer" parent="." unique_id=254548186]

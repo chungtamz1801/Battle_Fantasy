@@ -11,6 +11,7 @@ var turn_controller: TurnController
 
 func _init(turn_controller:TurnController):
 	self.turn_controller = turn_controller
+	turn_controller.set_turn_fsm(self)
 	
 func get_all_player() -> Array[Player]:
 	return players

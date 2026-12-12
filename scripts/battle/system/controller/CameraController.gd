@@ -31,11 +31,11 @@ func _process(delta: float) -> void:
 		#print("Camera current: ", is_current())
 		
 	var is_scrolling := direction != Vector2.ZERO
-	if is_scrolling and not was_scrolling:
-		print("Edge scrolling started: ", Time.get_ticks_msec())
+	#if is_scrolling and not was_scrolling:
+		#print("Edge scrolling started: ", Time.get_ticks_msec())
 		
-	if Input.is_action_pressed("ui_right"):
-		global_position.x += camera_speed * delta
+	#if Input.is_action_pressed("ui_right"):
+		#global_position.x += camera_speed * delta
 
 	was_scrolling = is_scrolling
 #extends Camera2D

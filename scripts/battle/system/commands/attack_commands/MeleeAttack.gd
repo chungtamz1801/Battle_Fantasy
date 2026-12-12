@@ -1,6 +1,4 @@
-extends BattleCommand
-
-class_name MeleeAttack
+class_name MeleeAttack extends BattleCommand
 
 var range: int = 70
 

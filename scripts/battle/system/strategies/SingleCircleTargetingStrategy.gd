@@ -1,6 +1,5 @@
-extends TargetingStrategy
+class_name SingleCircleTargetingStrategy extends TargetingStrategy
 
-class_name SingleCircleTargetingStrategy
 var radius: float
 var is_in_range: bool 
 
@@ -8,9 +7,6 @@ func _init(p_radius: float, p_position: Vector2, p_target_mode: int):
 	super(p_target_mode)
 	radius = p_radius
 	position = p_position
-	
-func update(mouse_position: Vector2):
-	targeting_temp_area.position = mouse_position
 
 func draw_area(canvas: Node2D):
 	canvas.add_child(targeting_temp_area)

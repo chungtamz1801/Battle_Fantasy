@@ -7,5 +7,6 @@ script = ExtResource("1_8lr8d")
 id = &"move"
 display_name = "Move"
 action_type = 2
+is_targeting = true
 animation_name = &"move"
 metadata/_custom_type_script = "uid://dwc5wr7a7dx6m"

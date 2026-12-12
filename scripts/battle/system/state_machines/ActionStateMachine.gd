@@ -15,10 +15,15 @@ var ai_system: AISystem
 	#ActionState.ActionStateID.RESOLVING_EFFECTS: ResolvingEffectsState,
 #}
 
-func _init(initial_state: ActionState,context: BattleContext,r_ai_system: AISystem):
-	self.current_state = initial_state
+func _init(context: BattleContext):
 	self.context = context
-	ai_system = r_ai_system
+	
+func active():
+	self.current_state = SelectingActionState.new()
+	current_state.enter(context)
+
+func set_ai_system(r_ai_systen: AISystem):
+	ai_system = r_ai_systen
 
 func change_state(state: ActionState):
 	if current_state != null:

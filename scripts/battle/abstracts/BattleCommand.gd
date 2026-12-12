@@ -13,6 +13,7 @@ func _init(p_actor: Player, p_cost: Cost):
 func execute(context: BattleContext) -> void:
 	if not can_execute():
 		return
+	consume_resource()
 	execute_action(context)
 
 @abstract
@@ -27,3 +28,7 @@ func execute_action(context: BattleContext)
 	
 func get_target() -> TargetingStrategy:
 	return targeting_strategy
+	
+func consume_resource():
+	actor.avatar.Current_AP -= cost.ap_cost
+	actor.avatar.Current_MP -= cost.mp_cost

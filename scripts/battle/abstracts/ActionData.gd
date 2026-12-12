@@ -15,6 +15,7 @@ enum ActionType{
 @export var ap_cost: int
 @export_multiline var description: String
 @export var action_type: ActionType
+@export var is_targeting: bool
 
 @export_group("Animation")
 

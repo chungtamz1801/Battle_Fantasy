@@ -17,7 +17,6 @@ var ai_system: AISystem
 func _ready() -> void:
 	initialize_battle()
 	battle_UI.ready.connect(set_up_signals)
-	battle_UI.ready.connect(set_up_data)
 	
 func _process(delta: float) -> void:
 	action_fsm.update(delta)
@@ -28,13 +27,11 @@ func _input(event: InputEvent):
 func initialize_battle() -> void:	
 	turn_controller = TurnController.new()
 	context = BattleContext.new(turn_controller)
-	ai_system = AISystem.new(context)
-	turn_controller.set_up_turn_fsm(context)
-	battle_fsm = BattleStateMachine.new(context)
-	action_fsm = ActionStateMachine.new(SelectingActionState.new(),context, ai_system)
 	command_factory = CommandFactory.new()
 	combat_resolver = CombatResolver.new(context,command_factory)
-	
+	battle_fsm = BattleStateMachine.new(context)
+	action_fsm = ActionStateMachine.new(context)
+	ai_system = AISystem.new(context,combat_resolver,turn_controller.turn_fsm,action_fsm)
 	
 func set_up_signals():
 	#System-System
@@ -48,8 +45,8 @@ func set_up_signals():
 		func(command: BattleCommand): action_fsm.change_state(SelectingTargetState.new(command.targeting_strategy, battle_UI.targeting_preview)))
 	turn_controller.turn_fsm.new_turn_statred.connect(
 		func(): action_fsm.change_state(SelectingActionState.new()))
-	turn_controller.player_changed.connect(
-		func(previous_player: Player, current_player: Player): action_fsm.change_state(SelectingActionState.new()))
+	#turn_controller.player_changed.connect(
+		#func(previous_player: Player, current_player: Player): action_fsm.change_state(SelectingActionState.new()))
 	context.new_players_added.connect(turn_controller.on_new_player_added)
 
 	#System - UI
@@ -58,16 +55,19 @@ func set_up_signals():
 	
 	#UI - System
 	battle_UI.end_turn_button.end_turn_selected.connect(
-		func(): turn_controller.next_turn())
-	battle_UI.end_turn_button.end_turn_selected.connect(
-		func(): turn_controller.turn_fsm.change_state(TurnState.TurnStateID.TURN_END))
+		func(): turn_controller.end_turn())
 	battle_UI.command_list.action_selected.connect(
 		func(action_data: ActionData): combat_resolver.create_command(action_data))
-
-func set_up_data():
+	start_battle()
+	
+func start_battle():
 	context.add_players(GameManager.main_team._players)
 	context.add_players(GameManager.other_teams[0]._players)
+	#active fsm
+	turn_controller.turn_fsm.active()
+	action_fsm.active()
+	
 	#bad_structure
 	turn_controller.update_turn_order()
-	CombatEngine.set_up_round_start(context)
+	#CombatEngine.set_up_round_start(context)
 	battle_UI.player_info_panel.update_player_info(context.get_current_actor())

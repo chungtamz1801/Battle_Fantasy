@@ -1,7 +1,7 @@
 extends RefCounted
 class_name TurnController
 
-signal round_ended()
+
 signal player_changed(previous_player: Player, current_player: Player)
 signal turn_order_updated(new_turn_order: Array[Player])
 
@@ -10,7 +10,7 @@ var current_turn_index: int = 0
 var turn_fsm: TurnStateMachine
 var is_require_updating_turn_order: bool = true
 
-func set_up_turn_fsm(context: BattleContext):
+func set_turn_fsm(context: BattleContext):
 	turn_fsm = TurnStateMachine.new(self, context)
 
 func next_turn() -> void:
@@ -21,9 +21,13 @@ func next_turn() -> void:
 	if current_turn_index >= turn_order.players.size(): 
 		current_turn_index = 0
 		turn_fsm.change_state(TurnState.TurnStateID.ROUND_END)
-		round_ended.emit()
+	else:
+		turn_fsm.change_state(TurnState.TurnStateID.TURN_START)
 
 	player_changed.emit(previous_player, turn_order.get_player(current_turn_index))
+
+func end_turn():
+	turn_fsm.change_state(TurnState.TurnStateID.TURN_END)
 
 func on_new_player_added(players: Array[Player]):
 	for player in players:

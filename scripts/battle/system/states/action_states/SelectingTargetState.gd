@@ -10,7 +10,13 @@ func _init(r_targeting_strategy: TargetingStrategy,r_targeting_preview:Targeting
 	targeting_preview = r_targeting_preview
 
 func enter(context: BattleContext):
-	targeting_preview.show_preview(targeting_strategy)
+	if targeting_strategy.target_mode == TargetMode.NONE:
+		_action_fsm.targeting_done.emit()
+	elif context.get_current_actor().team.team_type == Team.TeamType.ENEMY:
+		targeting_strategy.ai_submit(_action_fsm.ai_system.get_target()) 
+		_action_fsm.targeting_done.emit()
+	else:
+		targeting_preview.show_preview(targeting_strategy)
 	
 func exit(context: BattleContext):
 	targeting_strategy.on_exit()

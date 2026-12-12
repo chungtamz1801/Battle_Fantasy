@@ -7,7 +7,7 @@ func _init(r_turn_fsm: TurnStateMachine):
 	self._id = TurnStateID.TURN_END
 
 func enter():
-	turn_fsm.change_state(TurnStateID.TURN_START)
+	turn_fsm.turn_controller.next_turn()
 	
 func exit():
 	pass
