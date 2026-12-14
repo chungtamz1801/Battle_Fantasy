@@ -14,6 +14,7 @@ func execute(context: BattleContext) -> void:
 	if not can_execute():
 		return
 	consume_resource()
+	actor.context.actor_info_changed.emit(actor)
 	execute_action(context)
 
 @abstract

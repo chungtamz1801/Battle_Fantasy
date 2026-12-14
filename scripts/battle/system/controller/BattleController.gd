@@ -69,6 +69,7 @@ func setup_ouput_signals():
 	context.log_controller.log_added.connect(battle_UI.log_panel.add_log)
 	context.player_mouse_hovered.connect(battle_UI.player_tooltip.show_info)
 	context.player_mouse_exited.connect(battle_UI.player_tooltip.hide_tooltip)
+	context.actor_info_changed.connect(battle_UI.player_info_panel.update_player_info)
 	
 func start_battle():
 	context.add_players(GameManager.main_team._players)

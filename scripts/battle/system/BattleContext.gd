@@ -5,6 +5,7 @@ class_name BattleContext
 signal new_players_added(players:Array[Player])
 signal player_mouse_hovered(player: Player)
 signal player_mouse_exited()
+signal actor_info_changed(player: Player)
 
 var players: Array[Player] = []
 #var teams: Array[Team]

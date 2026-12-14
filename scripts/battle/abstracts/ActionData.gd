@@ -16,6 +16,7 @@ enum ActionType{
 @export_multiline var description: String
 @export var action_type: ActionType
 @export var is_targeting: bool
+var can_execute: bool = true
 
 @export_group("Animation")
 
