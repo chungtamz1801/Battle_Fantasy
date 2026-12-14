@@ -65,7 +65,7 @@ func get_closest_enemy() -> Player:
 func set_enemy():
 	enemies.clear()
 	for p in context.get_all_player():
-		if p.team.team_type == Team.TeamType.MAIN && not p.is_died:
+		if p.team.team_type == Team.TeamType.MAIN && not p.is_fainted:
 			enemies.append(p)
 			
 func is_in_range_attack(distance: float) -> bool:

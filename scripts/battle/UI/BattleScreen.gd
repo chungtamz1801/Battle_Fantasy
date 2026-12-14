@@ -6,6 +6,7 @@ var previous_time: int = 0
 
 func _ready() -> void:
 	set_up_teams()
+	get_viewport().physics_object_picking = true
 
 func _process(_delta: float) -> void:
 	var current_time := Time.get_ticks_msec()

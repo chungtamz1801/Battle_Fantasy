@@ -62,12 +62,13 @@ func setup_input_signals():
 		func(): turn_controller.end_turn())
 	battle_UI.command_list.action_selected.connect(
 		func(action_data: ActionData): combat_resolver.create_command(action_data))
-	start_battle()
 	
 func setup_ouput_signals():
 	turn_controller.player_changed.connect(
 		func(previous_player: Player, current_player: Player): battle_UI.player_info_panel.update_player_info(current_player))
 	context.log_controller.log_added.connect(battle_UI.log_panel.add_log)
+	context.player_mouse_hovered.connect(battle_UI.player_tooltip.show_info)
+	context.player_mouse_exited.connect(battle_UI.player_tooltip.hide_tooltip)
 	
 func start_battle():
 	context.add_players(GameManager.main_team._players)

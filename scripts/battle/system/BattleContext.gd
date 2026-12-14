@@ -3,6 +3,8 @@ extends RefCounted
 class_name BattleContext
 
 signal new_players_added(players:Array[Player])
+signal player_mouse_hovered(player: Player)
+signal player_mouse_exited()
 
 var players: Array[Player] = []
 #var teams: Array[Team]
@@ -23,7 +25,7 @@ func add_players(r_players: Array[Player]):
 	for player in r_players:
 		player.set_context(self)
 		players.append(player)
-	new_players_added.emit(players)
+	new_players_added.emit(r_players)
 
 func get_current_actor() -> Player:
 	return turn_controller.turn_order.get_player(turn_controller.current_turn_index)

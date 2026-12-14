@@ -18,7 +18,7 @@ func _init(p_player_name: String,avatar_id: String):
 	avatar.Current_HP = avatar.HP
 	avatar.Current_AP = avatar.AP
 	avatar.Current_MP = avatar.MP
-	set_up_collision()
+	_setup_collision()
 	_setup_status_list()
 	appearance = load_sprite_by_id(p_player_name,avatar_id)
 	add_child(appearance)
@@ -36,7 +36,7 @@ func set_current_HP(hp: int):
 	else:
 		log_message("HP of %s: %d" % [player_name,avatar.Current_HP])
 
-func set_up_collision():
+func _setup_collision():
 	var hit_box = CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 35.0
@@ -48,7 +48,16 @@ func set_up_collision():
 #func trigger_status_on_start_turn():
 	#_process_status(StatusType.ON_TURN_START, true)
 	#_process_status(StatusType.ON_APPLY, false)
-		
+
+#func _setup_hover_area():
+	#input_pickable = true
+#
+	#mouse_entered.connect(
+		#func(): context.player_mouse_hovered.emit(self))
+#
+	#mouse_exited.connect(
+		#func(): context.player_mouse_exited.emit())
+
 func add_status(status: Status) -> bool:
 	var list = status_list[status.status_type]
 	for s in list:
@@ -80,6 +89,8 @@ func process_status(status_type: int, trigger: bool):
 			if status.reduce_duration():
 				status.on_remove()
 				statuses.erase(status)
+
+
 
 static func load_sprite_by_id(player_name:String,avatar_id: String) -> Sprite2D:
 	var sprite = Sprite2D.new()

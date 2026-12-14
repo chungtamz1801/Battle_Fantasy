@@ -6,3 +6,4 @@ class_name BattleUI
 @onready var end_turn_button: EndTurnButton = %EndTurnButton
 @onready var player_info_panel: PlayerInfoPanel= %PlayerInfoPanel
 @onready var log_panel: LogPanel = %LogPanel
+@onready var player_tooltip: PlayerTooltip = %PlayerTooltip
