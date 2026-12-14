@@ -6,6 +6,7 @@ class_name BattleController
 @onready var battle_UI: BattleUI = %BattleUI
 
 #System
+@onready var object_controller = %ObjectController
 var battle_fsm: BattleStateMachine
 var turn_controller: TurnController
 var context: BattleContext
@@ -13,6 +14,7 @@ var action_fsm: ActionStateMachine
 var combat_resolver: CombatResolver
 var command_factory: CommandFactory
 var ai_system: AISystem
+var log_controller: LogController
 
 func _ready() -> void:
 	initialize_battle()
@@ -26,7 +28,8 @@ func _input(event: InputEvent):
 
 func initialize_battle() -> void:	
 	turn_controller = TurnController.new()
-	context = BattleContext.new(turn_controller)
+	log_controller = LogController.new()
+	context = BattleContext.new(turn_controller, log_controller, object_controller)
 	command_factory = CommandFactory.new()
 	combat_resolver = CombatResolver.new(context,command_factory)
 	battle_fsm = BattleStateMachine.new(context)
@@ -34,7 +37,12 @@ func initialize_battle() -> void:
 	ai_system = AISystem.new(context,combat_resolver,turn_controller.turn_fsm,action_fsm)
 	
 func set_up_signals():
-	#System-System
+	setup_system_signals()
+	setup_input_signals()
+	setup_ouput_signals()
+	start_battle()
+	
+func setup_system_signals():
 	action_fsm.targeting_done.connect(
 		func(): combat_resolver.on_targeting_done())
 	combat_resolver.all_commands_executed.connect(
@@ -48,17 +56,18 @@ func set_up_signals():
 	#turn_controller.player_changed.connect(
 		#func(previous_player: Player, current_player: Player): action_fsm.change_state(SelectingActionState.new()))
 	context.new_players_added.connect(turn_controller.on_new_player_added)
-
-	#System - UI
-	turn_controller.player_changed.connect(
-		func(previous_player: Player, current_player: Player): battle_UI.player_info_panel.update_player_info(current_player))
 	
-	#UI - System
+func setup_input_signals():
 	battle_UI.end_turn_button.end_turn_selected.connect(
 		func(): turn_controller.end_turn())
 	battle_UI.command_list.action_selected.connect(
 		func(action_data: ActionData): combat_resolver.create_command(action_data))
 	start_battle()
+	
+func setup_ouput_signals():
+	turn_controller.player_changed.connect(
+		func(previous_player: Player, current_player: Player): battle_UI.player_info_panel.update_player_info(current_player))
+	context.log_controller.log_added.connect(battle_UI.log_panel.add_log)
 	
 func start_battle():
 	context.add_players(GameManager.main_team._players)

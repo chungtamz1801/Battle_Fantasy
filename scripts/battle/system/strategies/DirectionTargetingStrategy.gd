@@ -19,7 +19,8 @@ func is_redraw_required()->bool:
 	return true
 
 func draw_area(canvas: Node2D):
-	canvas.add_child(targeting_temp_area)
+	if targeting_temp_area.get_parent() == null:
+		canvas.add_child(targeting_temp_area)
 	var half_width := width/2
 	var points := PackedVector2Array([
 		position + perpendicular * half_width,
@@ -41,7 +42,7 @@ func _is_valid():
 
 #bad_structure
 func _set_target_result():
-	target_result = targeting_temp_area.position
+	target_result = end_line
 
 #bad_structure add_to_game_engine
 func calculate_end_line():

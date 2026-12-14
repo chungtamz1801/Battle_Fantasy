@@ -1,11 +1,16 @@
 extends CharacterBody2D
 
 class_name Player
+
 var player_name: String
 var avatar: Avatar
 var team: Team
 var appearance: Sprite2D
+var is_fainted: bool = false
+var status_list: Dictionary[int,Array] = {}
 #var hit_box: CollisionShape2D
+
+var context: BattleContext
 
 func _init(p_player_name: String,avatar_id: String):
 	player_name = p_player_name
@@ -14,13 +19,22 @@ func _init(p_player_name: String,avatar_id: String):
 	avatar.Current_AP = avatar.AP
 	avatar.Current_MP = avatar.MP
 	set_up_collision()
+	_setup_status_list()
 	appearance = load_sprite_by_id(p_player_name,avatar_id)
 	add_child(appearance)
+	
+func set_context(r_context: BattleContext):
+	context = r_context
 	
 func set_current_HP(hp: int):
 	avatar.Current_HP = hp
 	if avatar.Current_HP <= 0:
-		queue_free()
+		is_fainted = true
+		visible = not is_fainted
+	if is_fainted:
+		log_message("%s is fainted" % player_name)
+	else:
+		log_message("HP of %s: %d" % [player_name,avatar.Current_HP])
 
 func set_up_collision():
 	var hit_box = CollisionShape2D.new()
@@ -30,6 +44,42 @@ func set_up_collision():
 	collision_mask = 0
 	hit_box.shape = circle
 	add_child(hit_box)
+	
+#func trigger_status_on_start_turn():
+	#_process_status(StatusType.ON_TURN_START, true)
+	#_process_status(StatusType.ON_APPLY, false)
+		
+func add_status(status: Status) -> bool:
+	var list = status_list[status.status_type]
+	for s in list:
+		if s.id == status.id:
+			s.duration += status.duration
+			log_message("Applied on %s %s for %d turns" % [player_name, status.id, status.duration])
+			return true
+	status.set_target(self)
+	list.append(status)
+	log_message("Applied on %s %s for %d turns" % [player_name, status.id, status.duration])
+	if status.status_type == StatusType.ON_APPLY:
+		status.trigger()
+	return false
+	
+func log_message(message: String):
+	context.log_controller.add_log(message)
+
+func _setup_status_list():
+	for i in range(0,StatusType.count):
+		status_list[i] = []
+		
+func process_status(status_type: int, trigger: bool):
+	var statuses = status_list[status_type]
+
+	for status in statuses.duplicate():
+		if trigger:
+			status.trigger()
+		else:
+			if status.reduce_duration():
+				status.on_remove()
+				statuses.erase(status)
 
 static func load_sprite_by_id(player_name:String,avatar_id: String) -> Sprite2D:
 	var sprite = Sprite2D.new()

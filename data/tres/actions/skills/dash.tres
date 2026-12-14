@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://c06o18k1rs100"]
+
+[ext_resource type="Script" uid="uid://bcq6pq5s8k2x1" path="res://scripts/battle/abstracts/SkillData.gd" id="1_wx63s"]
+
+[resource]
+script = ExtResource("1_wx63s")
+mp_cost = 2
+count_down = 2
+id = &"dash"
+display_name = "Dash"
+ap_cost = 1
+action_type = 1
+is_targeting = true
+metadata/_custom_type_script = "uid://bcq6pq5s8k2x1"

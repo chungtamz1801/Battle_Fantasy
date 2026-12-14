@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://cndqobgc1kw3q"]
+
+[ext_resource type="Script" uid="uid://bcq6pq5s8k2x1" path="res://scripts/battle/abstracts/SkillData.gd" id="1_gtulj"]
+
+[resource]
+script = ExtResource("1_gtulj")
+mp_cost = 10
+count_down = 6
+id = &"long_shot"
+display_name = "Long Shot"
+ap_cost = 3
+action_type = 1
+is_targeting = true
+metadata/_custom_type_script = "uid://bcq6pq5s8k2x1"

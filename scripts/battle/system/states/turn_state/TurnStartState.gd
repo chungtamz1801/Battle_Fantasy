@@ -8,10 +8,16 @@ func _init(r_turn_fsm: TurnStateMachine):
 	self._id = TurnStateID.TURN_START
 
 func enter():
+	trigger_status()
 	turn_fsm.new_turn_statred.emit()
 	
 func exit():
 	pass
+	
+func trigger_status():
+	var player = turn_fsm.context.get_current_actor()
+	player.process_status(StatusType.ON_TURN_START,true)
+	player.process_status(StatusType.ON_APPLY,false)
 	
 func check_AI():
 	var actor = turn_fsm.context.get_current_actor()

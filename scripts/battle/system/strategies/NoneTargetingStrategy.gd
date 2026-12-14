@@ -1,5 +1,8 @@
 class_name NoneTargetginStrategy extends TargetingStrategy
 	
+func _init():
+	super(TargetMode.NONE)	
+
 func draw_area(canvas: Node2D):
 	pass
 

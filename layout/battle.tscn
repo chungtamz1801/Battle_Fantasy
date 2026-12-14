@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://brciucdkdcu1h" path="res://scripts/battle/UI/BattleUI.gd" id="5_diio1"]
 [ext_resource type="Script" uid="uid://d0hki5btg1o64" path="res://scripts/battle/UI/PlayerInfoPanel.gd" id="6_76ngx"]
 [ext_resource type="Script" uid="uid://qinn0jrm1uq4" path="res://scripts/battle/UI/SkillCommandButton.gd" id="6_hpis0"]
+[ext_resource type="Script" uid="uid://dd0vrv7cvu42e" path="res://scripts/battle/UI/LogPanel.gd" id="6_xrau3"]
 [ext_resource type="Script" uid="uid://b170owd3d5v7u" path="res://scripts/battle/UI/TurnIndicatorPanel.gd" id="7_g13xl"]
 [ext_resource type="Script" uid="uid://qi1wkfw6jgo5" path="res://scripts/battle/UI/EndTurnButton.gd" id="7_shgao"]
 
@@ -24,6 +25,9 @@ color = Color(0, 0.5411765, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Teams" type="Node" parent="." unique_id=187642597]
+
+[node name="ObjectController" type="Node" parent="." unique_id=593876061]
+unique_name_in_owner = true
 
 [node name="BattleController" type="Node" parent="." unique_id=600008931]
 unique_name_in_owner = true
@@ -52,6 +56,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_diio1")
+
+[node name="LogPanel" type="PanelContainer" parent="BattleCanvas/BattleUI" unique_id=420106568]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -463.0
+offset_right = 350.0
+offset_bottom = -171.0
+grow_vertical = 0
+script = ExtResource("6_xrau3")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="BattleCanvas/BattleUI/LogPanel" unique_id=1429344009]
+layout_mode = 2
+
+[node name="LogContainer" type="VBoxContainer" parent="BattleCanvas/BattleUI/LogPanel/ScrollContainer" unique_id=678829023]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="CommandPanel" type="PanelContainer" parent="BattleCanvas/BattleUI" unique_id=976571894]
 layout_mode = 1

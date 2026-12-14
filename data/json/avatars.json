@@ -12,7 +12,7 @@
 		"CRIT": 0,
 		"Normal Attack": "melee_attack",
 		"Scale": "default",
-		"Skills": ["rake","savagery"],
+		"Skills": ["dash"],
 		"Passives":""
 	},
 	"warrior": {
@@ -28,7 +28,7 @@
 		"CRIT": 0,
 		"Normal Attack": "melee_attack",
 		"Scale": "default",
-		"Skills": ["decisive_strike","defend"],
+		"Skills": ["defend"],
 		"Passives":""
 	},
 	"archer": {
@@ -44,7 +44,7 @@
 		"CRIT": 0,
 		"Normal Attack": "range_attack",
 		"Scale": "default",
-		"Skills": ["volley","rangers_focus"],
+		"Skills": ["long_shot"],
 		"Passives":""
 	},
 	"wizard": {
@@ -60,7 +60,7 @@
 		"CRIT": 0,
 		"Normal Attack": "magic_attack",
 		"Scale": "default",
-		"Skills": ["rune_prison","realm_warp"],
+		"Skills": ["rune_prison"],
 		"Passives":""
 	},
 	"prophet": {

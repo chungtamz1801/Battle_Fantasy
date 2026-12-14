@@ -65,7 +65,7 @@ func get_closest_enemy() -> Player:
 func set_enemy():
 	enemies.clear()
 	for p in context.get_all_player():
-		if p.team.team_type == Team.TeamType.MAIN:
+		if p.team.team_type == Team.TeamType.MAIN && not p.is_died:
 			enemies.append(p)
 			
 func is_in_range_attack(distance: float) -> bool:
@@ -82,7 +82,7 @@ func attack(enemy: Player):
 	combat_resolver.create_command(player.avatar.get_action_by_id(&"melee_attack"))
 	
 func move(desired_position: Vector2):
-	if player.avatar.Move_Budget == 0:
+	if player.avatar.Move_Budget <= 0:
 		end_turn()
 		return
 	var direction := (desired_position-player.global_position).normalized()

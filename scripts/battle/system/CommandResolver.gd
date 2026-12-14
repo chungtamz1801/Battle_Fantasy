@@ -25,6 +25,7 @@ func create_command(action_data: ActionData):
 func resolve():
 	for command in command_list:
 		command.execute(context)
+	command_list.clear()
 	all_commands_executed.emit()
 
 func on_targeting_done():

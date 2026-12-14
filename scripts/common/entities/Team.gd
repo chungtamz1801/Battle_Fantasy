@@ -19,3 +19,6 @@ func add_player(player: Player):
 	
 func get_player_by_id(id:int):
 	return _players[id]
+	
+func get_all_player() -> Array[Player]:
+	return _players

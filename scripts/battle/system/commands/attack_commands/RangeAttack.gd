@@ -1,10 +1,18 @@
 class_name RangeAttack extends BattleCommand
 
-var width: float = 10
-var length: float = 140
+var width: float = 15
+var length: float = 250
 
 func create_target_strategy():
 	targeting_strategy = DirectionTargetingStrategy.new(width,length, actor.global_position)
 
 func execute_action(context:BattleContext):
-	pass
+	var cast := Cast.new()
+	context.object_controller.add_child(cast)
+	cast.setup(actor, targeting_strategy.convert_target_into_position(), width)
+	var targets := cast.shot()
+	if targets.size() > 0:
+		var target := targets[0]
+		target.set_current_HP(CombatEngine.calculate_health_after_taking_pdamage(80.0,actor,target))
+		print("Current HP of %s: %d" % [target.player_name,target.avatar.Current_HP])
+	cast.destroy()
