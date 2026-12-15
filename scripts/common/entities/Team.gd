@@ -2,6 +2,8 @@ extends RefCounted
 
 class_name Team
 
+var is_defeated: bool = false
+
 enum TeamType{
 	MAIN,
 	ENEMY
@@ -22,3 +24,14 @@ func get_player_by_id(id:int):
 	
 func get_all_player() -> Array[Player]:
 	return _players
+	
+func get_remain_players_count() -> int:
+	return _players.filter(func(player): return not player.is_fainted).size()
+
+func check_defeated():
+	for player in _players:
+		if not player.is_fainted:
+			is_defeated = false
+			return false
+	is_defeated = true
+	return true

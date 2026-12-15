@@ -1,6 +1,5 @@
 extends Button
 
-
 func _ready():
 	self.pressed.connect(_on_pressed_test)
 	
@@ -37,7 +36,7 @@ func set_up_enemy_team_test():
 	var index := 1 
 	for i in range(0,5):
 		var player = Player.new("Enemy %d" % (i + 1),"warrior")
-		player.position = Vector2(1500,index*300)
+		player.global_position = Vector2(1500, index * 160 - 112) + Vector2(0,800) 
 		team.add_player(player)
 		index+=1
 	GameManager.other_teams.append(team)

@@ -8,6 +8,7 @@ func _init(r_turn_fsm: TurnStateMachine):
 
 func enter():
 	set_up_round()
+	turn_fsm.context.increase_round_count()
 	if turn_fsm.turn_controller.is_require_updating_turn_order:
 		turn_fsm.turn_controller.update_turn_order()
 	turn_fsm.change_state(TurnStateID.TURN_START)

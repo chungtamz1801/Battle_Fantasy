@@ -1,6 +1,7 @@
 extends TextureButton
 
 class_name PlayerPositionButton
+
 signal placement_released(id: int, position: Vector2)
 
 var texture_rect: TextureRect
@@ -31,7 +32,7 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event()
 			elif is_dragging:
 				is_dragging = false
-				placement_released.emit(id, global_position)
+				placement_released.emit(id, position)
 				accept_event()
 
 	elif event is InputEventMouseMotion and is_dragging:

@@ -14,8 +14,21 @@
 [ext_resource type="Script" uid="uid://b170owd3d5v7u" path="res://scripts/battle/UI/TurnIndicatorPanel.gd" id="7_g13xl"]
 [ext_resource type="Script" uid="uid://qi1wkfw6jgo5" path="res://scripts/battle/UI/EndTurnButton.gd" id="7_shgao"]
 [ext_resource type="Script" uid="uid://402sgtvkkhfm" path="res://scripts/battle/UI/PlayerTooltip.gd" id="13_koceq"]
+[ext_resource type="Script" uid="uid://cgpiy0goirf7" path="res://scripts/battle/UI/NewGameButton.gd" id="15_8iwne"]
+[ext_resource type="Script" uid="uid://c7u2bir4bol44" path="res://scripts/battle/UI/BattleResultControl.gd" id="15_i70fb"]
+[ext_resource type="Script" uid="uid://db6ydml0odb8b" path="res://scripts/battle/UI/ReturnButton.gd" id="16_i70fb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x3mi5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jpyye"]
+font_size = 64
+font_color = Color(1, 0.9166666, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_orua6"]
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpyye"]
+bg_color = Color(0, 0, 0, 0)
 
 [node name="Battle" type="Node2D" unique_id=15545188]
 script = ExtResource("1_x3mi5")
@@ -43,7 +56,7 @@ unique_name_in_owner = true
 script = ExtResource("4_1baib")
 
 [node name="MainCamera" type="Camera2D" parent="." unique_id=124367929]
-position = Vector2(960, 480)
+position = Vector2(0, 1200)
 limit_left = 0
 limit_top = 0
 limit_right = 2400
@@ -51,6 +64,7 @@ limit_bottom = 2400
 script = ExtResource("2_cpqm4")
 
 [node name="BattleCanvas" type="CanvasLayer" parent="." unique_id=254548186]
+layer = 3
 
 [node name="BattleUI" type="Control" parent="BattleCanvas" unique_id=1976763384]
 unique_name_in_owner = true
@@ -234,3 +248,161 @@ layout_mode = 2
 
 [node name="MPLabel" type="Label" parent="BattleCanvas/BattleUI/PlayerTooltip/VBoxContainer" unique_id=157831925]
 layout_mode = 2
+
+[node name="BattleResult" type="Control" parent="BattleCanvas/BattleUI" unique_id=299387126]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -240.0
+offset_right = 360.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_i70fb")
+
+[node name="ColorRect" type="ColorRect" parent="BattleCanvas/BattleUI/BattleResult" unique_id=535865888]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="BattleCanvas/BattleUI/BattleResult" unique_id=532366797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer" unique_id=1954638679]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer" unique_id=1646233948]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="PanelContainer" type="VBoxContainer" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2" unique_id=1233273233]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.094
+anchor_right = 1.0
+anchor_bottom = 0.094
+offset_bottom = 123.0
+grow_horizontal = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="BattleResultLabel" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/PanelContainer" unique_id=143941777]
+layout_mode = 2
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.25
+offset_transform_enabled = true
+text = "VICTORY"
+label_settings = SubResource("LabelSettings_jpyye")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/PanelContainer" unique_id=1690510724]
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.25
+offset_transform_enabled = true
+text = "Battle Completed"
+label_settings = SubResource("LabelSettings_orua6")
+horizontal_alignment = 1
+
+[node name="Control" type="PanelContainer" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2" unique_id=1614303515]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.897
+anchor_right = 0.5
+anchor_bottom = 0.897
+offset_left = -143.5
+offset_top = -85.0
+offset_right = 143.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jpyye")
+
+[node name="GridContainer" type="GridContainer" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control" unique_id=1712532810]
+layout_mode = 2
+theme_override_constants/h_separation = 37
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Label" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control/GridContainer" unique_id=861127779]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Winning Team"
+
+[node name="WinningTeamLabel" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control/GridContainer" unique_id=55161926]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Win"
+
+[node name="Label3" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control/GridContainer" unique_id=1333285070]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Remain Players"
+
+[node name="RemainPlayersLabel" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control/GridContainer" unique_id=867199910]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Remain Player"
+
+[node name="Label5" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control/GridContainer" unique_id=640254974]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Round"
+
+[node name="RoundResultLabel" type="Label" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control2/Control/GridContainer" unique_id=1407300302]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Round"
+
+[node name="Control" type="Control" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer" unique_id=549172898]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control" unique_id=1741518537]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.786
+anchor_right = 1.0
+anchor_bottom = 0.786
+offset_top = -84.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 4
+
+[node name="Button" type="Button" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control/VBoxContainer" unique_id=246636604]
+custom_minimum_size = Vector2(200, 40)
+custom_maximum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+text = "New Game"
+script = ExtResource("15_8iwne")
+
+[node name="Button2" type="Button" parent="BattleCanvas/BattleUI/BattleResult/PanelContainer/VBoxContainer/Control/VBoxContainer" unique_id=2009937688]
+custom_minimum_size = Vector2(200, 40)
+custom_maximum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+text = "Return to Menu"
+script = ExtResource("16_i70fb")

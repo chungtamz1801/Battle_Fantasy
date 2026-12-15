@@ -23,7 +23,7 @@ func set_up_teams():
 	var team_node: Node = Node.new()
 	var index := 1 
 	for player in GameManager.main_team._players:
-		player.position = Vector2(500,index*300)
+		#player.position = Vector2(500,index*300)
 		team_node.add_child(player)
 		index+=1
 	teams_node.add_child(team_node)

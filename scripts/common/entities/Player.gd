@@ -33,6 +33,8 @@ func set_current_HP(hp: int):
 		visible = not is_fainted
 	if is_fainted:
 		log_message("%s is fainted" % player_name)
+		if team.check_defeated():
+			context.check_battle_end()
 	else:
 		log_message("HP of %s: %d" % [player_name,avatar.Current_HP])
 

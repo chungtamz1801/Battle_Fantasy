@@ -5,7 +5,8 @@ class_name PlayerTooltip extends PanelContainer
 @onready var mp_label = $VBoxContainer/MPLabel
 
 func show_info(player: Player):
-	global_position = player.global_position + Vector2(36 ,-36)
+	var player_in_canvas = player.get_global_transform_with_canvas() * Vector2.ZERO
+	global_position = player_in_canvas + Vector2(36,-36)
 	visible = true
 	var avatar = player.avatar
 

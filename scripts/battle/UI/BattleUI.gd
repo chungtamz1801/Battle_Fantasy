@@ -7,3 +7,4 @@ class_name BattleUI
 @onready var player_info_panel: PlayerInfoPanel= %PlayerInfoPanel
 @onready var log_panel: LogPanel = %LogPanel
 @onready var player_tooltip: PlayerTooltip = %PlayerTooltip
+@onready var battle_result: BattleResultControl = %BattleResult

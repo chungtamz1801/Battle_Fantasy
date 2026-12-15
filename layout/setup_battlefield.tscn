@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://beypra60byenn"]
 
 [ext_resource type="Script" uid="uid://cq1wv6eq0dhth" path="res://scripts/setup_battlefield/UI/DeploymentZonePanel.gd" id="1_darnk"]
+[ext_resource type="Script" uid="uid://diuwxrgth7yot" path="res://scripts/setup_battlefield/UI/SetupBattlefieldScreen.gd" id="1_kwchi"]
 [ext_resource type="Script" uid="uid://boqqdw2ls35u1" path="res://scripts/setup_battlefield/UI/BattleButton.gd" id="2_nh3ya"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkjw8"]
 bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jpyye"]
+font_size = 32
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1oqaa"]
 bg_color = Color(0, 0.5411765, 0, 1)
@@ -16,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_kwchi")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=401537578]
 layout_mode = 0
@@ -38,7 +43,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_jkjw8")
 layout_mode = 2
 theme_override_constants/separation = 10
 
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=730659707]
+layout_mode = 2
+text = "Setting Battlefield"
+label_settings = SubResource("LabelSettings_jpyye")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=563672890]
+custom_minimum_size = Vector2(0, 850)
+custom_maximum_size = Vector2(-1, 850)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.75

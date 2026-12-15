@@ -70,10 +70,11 @@ func setup_ouput_signals():
 	context.player_mouse_hovered.connect(battle_UI.player_tooltip.show_info)
 	context.player_mouse_exited.connect(battle_UI.player_tooltip.hide_tooltip)
 	context.actor_info_changed.connect(battle_UI.player_info_panel.update_player_info)
+	context.battle_ended.connect(battle_UI.battle_result.show_battle_result)
 	
 func start_battle():
-	context.add_players(GameManager.main_team._players)
-	context.add_players(GameManager.other_teams[0]._players)
+	context.add_team(GameManager.main_team)
+	context.add_team(GameManager.other_teams[0])
 	#active fsm
 	turn_controller.turn_fsm.active()
 	action_fsm.active()
