@@ -1,6 +1,6 @@
 class_name PlayerTooltip extends PanelContainer
 
-@onready var name_label = $VBoxContainer/NameLabel
+#@onready var name_label = $VBoxContainer/NameLabel
 @onready var hp_label = $VBoxContainer/HPLabel
 @onready var mp_label = $VBoxContainer/MPLabel
 
@@ -10,7 +10,7 @@ func show_info(player: Player):
 	visible = true
 	var avatar = player.avatar
 
-	name_label.text = player.player_name
+	#name_label.text = player.player_name
 	hp_label.text = "HP: %d/%d" % [avatar.Current_HP, avatar.HP]
 	mp_label.text = "MP: %d/%d" % [avatar.Current_MP, avatar.MP]
 

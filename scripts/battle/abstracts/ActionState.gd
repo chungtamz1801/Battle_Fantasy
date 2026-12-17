@@ -15,6 +15,9 @@ var id:ActionStateID:
 var _id: ActionStateID
 var _action_fsm: ActionStateMachine
 
+func _init(action_fsm: ActionStateMachine):
+	_action_fsm = action_fsm
+
 func enter(context: BattleContext):
 	pass
 	
@@ -24,7 +27,7 @@ func exit(context: BattleContext):
 func update(context: BattleContext, delta):
 	pass
 	
-func handle_input(event: InputEvent, context: BattleContext):
+func handle_input(event: InputEvent, context: BattleContext, control: Node):
 	pass
 	
 func set_fsm(r_fsm:ActionStateMachine):

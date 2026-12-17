@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://dd0vrv7cvu42e" path="res://scripts/battle/UI/LogPanel.gd" id="6_xrau3"]
 [ext_resource type="Script" uid="uid://b170owd3d5v7u" path="res://scripts/battle/UI/TurnIndicatorPanel.gd" id="7_g13xl"]
 [ext_resource type="Script" uid="uid://qi1wkfw6jgo5" path="res://scripts/battle/UI/EndTurnButton.gd" id="7_shgao"]
+[ext_resource type="Script" uid="uid://c014ynuii83gp" path="res://scripts/battle/UI/CommandPanel.gd" id="9_7cv14"]
 [ext_resource type="Script" uid="uid://402sgtvkkhfm" path="res://scripts/battle/UI/PlayerTooltip.gd" id="13_koceq"]
 [ext_resource type="Script" uid="uid://cgpiy0goirf7" path="res://scripts/battle/UI/NewGameButton.gd" id="15_8iwne"]
 [ext_resource type="Script" uid="uid://c7u2bir4bol44" path="res://scripts/battle/UI/BattleResultControl.gd" id="15_i70fb"]
@@ -96,7 +97,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CommandPanel" type="PanelContainer" parent="BattleCanvas/BattleUI" unique_id=976571894]
+[node name="CommandPanel" type="PanelContainer" parent="BattleCanvas/BattleUI" unique_id=976571894 groups=["menu_ui"]]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -157,9 +158,11 @@ layout_mode = 2
 text = "MP: 100/100"
 
 [node name="CommandPanel" type="VBoxContainer" parent="BattleCanvas/BattleUI/CommandPanel/HBoxContainer" unique_id=1479790766]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.15
+script = ExtResource("9_7cv14")
 
 [node name="Action" type="Button" parent="BattleCanvas/BattleUI/CommandPanel/HBoxContainer/CommandPanel" unique_id=360030389]
 custom_minimum_size = Vector2(0, 31)
@@ -238,9 +241,6 @@ offset_bottom = 40.0
 script = ExtResource("13_koceq")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="BattleCanvas/BattleUI/PlayerTooltip" unique_id=67778771]
-layout_mode = 2
-
-[node name="NameLabel" type="Label" parent="BattleCanvas/BattleUI/PlayerTooltip/VBoxContainer" unique_id=999470129]
 layout_mode = 2
 
 [node name="HPLabel" type="Label" parent="BattleCanvas/BattleUI/PlayerTooltip/VBoxContainer" unique_id=1745040903]

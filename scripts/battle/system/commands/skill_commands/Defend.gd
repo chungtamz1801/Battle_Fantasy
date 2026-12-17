@@ -5,4 +5,3 @@ func create_target_strategy():
 	
 func execute_action(context: BattleContext):
 	actor.add_status(DefendStatus.new(1))
-	print("%s is applied DefendStatus for %d turn" % [actor.player_name,1])

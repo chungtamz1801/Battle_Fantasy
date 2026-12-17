@@ -3,8 +3,8 @@ extends Button
 func _pressed() -> void:
 	var command_list := $"../../CommandList"
 	var battle_controller: BattleController = %BattleController 
-	var skill_data := battle_controller.context.get_current_actor().avatar.Skills
-	command_list.add_commands(skill_data)
+	var actor := battle_controller.context.get_current_actor()
+	command_list.add_commands(actor,actor.avatar.Skills)
 	
 	#new_button = Button.new()
 	#new_button.text = "Rank Up"

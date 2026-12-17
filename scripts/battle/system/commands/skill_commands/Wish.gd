@@ -6,4 +6,3 @@ func create_target_strategy():
 func execute_action(context: BattleContext):
 	for target in actor.team.get_all_player():
 		target.set_current_HP(CombatEngine.calculate_healing_health(25,actor,target))
-		print("Current HP of %s: %d" % [target.player_name,target.avatar.Current_HP])

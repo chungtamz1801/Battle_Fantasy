@@ -10,7 +10,7 @@ var is_dragging := false
 var drag_offset := Vector2.ZERO
 var deployment_zone: Panel
 
-func _init(p_id: int, p_texture: Texture2D,p_size: Vector2,r_deployment_zone: Panel):
+func _init(p_id: int, p_label: String, p_texture: Texture2D,p_size: Vector2,r_deployment_zone: Panel):
 	id = p_id
 	size = p_size
 	deployment_zone = r_deployment_zone
@@ -22,7 +22,11 @@ func _init(p_id: int, p_texture: Texture2D,p_size: Vector2,r_deployment_zone: Pa
 	texture_rect.size = p_size * 1.5
 	texture_rect.position = Vector2((p_size.x-texture_rect.size.x)/2,(p_size.y-texture_rect.size.y)/2)
 	self.add_child(texture_rect)
-	
+	var player_name_label: Label = Label.new()
+	player_name_label.text = p_label
+	player_name_label.position = Vector2(0,-25)
+	self.add_child(player_name_label)
+		
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:

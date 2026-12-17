@@ -2,12 +2,21 @@ extends Camera2D
 
 @export var edge_margin: float = 20.0
 @export var camera_speed: float = 600.0
+var min_position: Vector2
+var max_position: Vector2
 
 var was_scrolling := false
+
+func _ready():
+	var half_viewport := get_viewport_rect().size / (2.0 * zoom)
+	min_position = Vector2(limit_left, limit_top) + half_viewport
+	max_position = Vector2(limit_right, limit_bottom) - half_viewport
 
 func _process(delta: float) -> void:
 	var mouse_position := get_viewport().get_mouse_position()
 	var screen_size := get_viewport_rect().size
+	var half_viewport := get_viewport_rect().size / (2.0 * zoom)
+
 	#print(Engine.get_frames_per_second())
 
 	var direction := Vector2.ZERO
@@ -25,6 +34,10 @@ func _process(delta: float) -> void:
 	if direction != Vector2.ZERO:
 		direction = direction.normalized()
 		global_position += direction * camera_speed * delta
+
+		global_position.x = clampf(global_position.x, min_position.x, max_position.x)
+		global_position.y = clampf(global_position.y, min_position.y, max_position.y)
+		
 		var movement := direction.normalized() * camera_speed * delta
 		#print("Movement: ", movement)
 		#print("Camera position: ", global_position)

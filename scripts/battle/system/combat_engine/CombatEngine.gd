@@ -19,6 +19,12 @@ static func calculate_health_after_taking_pdamage(value: float, actor: Player, t
 		result = 0
 	return result
 	
+static func calculate_health_after_taking_mdamage(value: float, actor: Player, target: Player):
+	var result = target.avatar.Current_HP - damage_calculator.calculate_magic_damage(value,actor,target)
+	if result < 0:
+		result = 0
+	return result
+	
 static func calculate_healing_health(value: float, actor: Player, target: Player):
 	var result = target.avatar.Current_HP + actor.avatar.MAG * value
 	if result > target.avatar.HP:

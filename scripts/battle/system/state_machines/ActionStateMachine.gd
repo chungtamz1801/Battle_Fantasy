@@ -3,6 +3,7 @@ extends RefCounted
 class_name ActionStateMachine
 
 signal targeting_done()
+signal selecting_action_mode_entered(actor: Player)
 
 var context: BattleContext
 var current_state: ActionState
@@ -19,7 +20,7 @@ func _init(context: BattleContext):
 	self.context = context
 	
 func active():
-	self.current_state = SelectingActionState.new()
+	self.current_state = SelectingActionState.new(self)
 	current_state.enter(context)
 
 func set_ai_system(r_ai_systen: AISystem):

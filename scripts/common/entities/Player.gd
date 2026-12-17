@@ -20,6 +20,7 @@ func _init(p_player_name: String,avatar_id: String):
 	avatar.Current_MP = avatar.MP
 	_setup_collision()
 	_setup_status_list()
+	_setup_name_label()
 	appearance = load_sprite_by_id(p_player_name,avatar_id)
 	add_child(appearance)
 	
@@ -65,7 +66,7 @@ func add_status(status: Status) -> bool:
 	for s in list:
 		if s.id == status.id:
 			s.duration += status.duration
-			log_message("Applied on %s %s for %d turns" % [player_name, status.id, status.duration])
+			log_message("Applied on %s %s for %d turns" % [player_name, status.id, s.duration])
 			return true
 	status.set_target(self)
 	list.append(status)
@@ -92,7 +93,12 @@ func process_status(status_type: int, trigger: bool):
 				status.on_remove()
 				statuses.erase(status)
 
-
+func _setup_name_label():
+	var name_label := Label.new()
+	name_label.text = player_name
+	name_label.position = Vector2(-28,-56)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(name_label)
 
 static func load_sprite_by_id(player_name:String,avatar_id: String) -> Sprite2D:
 	var sprite = Sprite2D.new()

@@ -14,5 +14,4 @@ func execute_action(context:BattleContext):
 	if targets.size() > 0:
 		var target := targets[0]
 		target.set_current_HP(CombatEngine.calculate_health_after_taking_pdamage(80.0,actor,target))
-		print("Current HP of %s: %d" % [target.player_name,target.avatar.Current_HP])
 	cast.destroy()

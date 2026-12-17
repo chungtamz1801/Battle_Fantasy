@@ -25,8 +25,17 @@ func exit(context: BattleContext):
 func update(context: BattleContext, delta):
 	targeting_preview.update_preview()
 	
-func handle_input(event: InputEvent, context: BattleContext) -> void:
+func handle_input(event: InputEvent, context: BattleContext, control: Node) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			while control != null:
+				if control.is_in_group("menu_ui"):
+					_action_fsm.change_state(SelectingActionState.new(_action_fsm))
+					return
+				if control.get_parent() is Control:
+					control = control.get_parent()
+				else:
+					control = null
+				
 			if targeting_strategy.submit():
 				_action_fsm.targeting_done.emit()

@@ -19,7 +19,7 @@ func add_player(player: Player):
 	_players.append(player)
 	player.team = self
 	
-func get_player_by_id(id:int):
+func get_player_by_id(id:int) -> Player:
 	return _players[id]
 	
 func get_all_player() -> Array[Player]:

@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	action_fsm.update(delta)
 	
 func _input(event: InputEvent):
-	action_fsm.current_state.handle_input(event, context)
+	action_fsm.current_state.handle_input(event, context, get_viewport().gui_get_hovered_control())
 
 func initialize_battle() -> void:	
 	turn_controller = TurnController.new()
@@ -46,13 +46,13 @@ func setup_system_signals():
 	action_fsm.targeting_done.connect(
 		func(): combat_resolver.on_targeting_done())
 	combat_resolver.all_commands_executed.connect(
-		func(): action_fsm.change_state(SelectingActionState.new()))
+		func(): action_fsm.change_state(SelectingActionState.new(action_fsm)))
 	combat_resolver.command_added.connect(
 		func(): action_fsm.change_state(ExecutingActionState.new(combat_resolver)))
 	combat_resolver.command_created.connect(
 		func(command: BattleCommand): action_fsm.change_state(SelectingTargetState.new(command.targeting_strategy, battle_UI.targeting_preview)))
 	turn_controller.turn_fsm.new_turn_statred.connect(
-		func(): action_fsm.change_state(SelectingActionState.new()))
+		func(): action_fsm.change_state(SelectingActionState.new(action_fsm)))
 	#turn_controller.player_changed.connect(
 		#func(previous_player: Player, current_player: Player): action_fsm.change_state(SelectingActionState.new()))
 	context.new_players_added.connect(turn_controller.on_new_player_added)
@@ -64,8 +64,9 @@ func setup_input_signals():
 		func(action_data: ActionData): combat_resolver.create_command(action_data))
 	
 func setup_ouput_signals():
-	turn_controller.player_changed.connect(
-		func(previous_player: Player, current_player: Player): battle_UI.player_info_panel.update_player_info(current_player))
+	action_fsm.selecting_action_mode_entered.connect(battle_UI.on_action_selection_mode_entered)
+	#turn_controller.player_changed.connect(
+		#func(previous_player: Player, current_player: Player): battle_UI.player_info_panel.update_player_info(current_player))
 	context.log_controller.log_added.connect(battle_UI.log_panel.add_log)
 	context.player_mouse_hovered.connect(battle_UI.player_tooltip.show_info)
 	context.player_mouse_exited.connect(battle_UI.player_tooltip.hide_tooltip)
